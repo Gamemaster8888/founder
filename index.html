@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; connect-src 'self' https: wss: data: blob:; frame-src 'self' https:; img-src 'self' https: data: blob:; style-src 'self' 'unsafe-inline' https:; font-src 'self' https: data:;">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%A8%3C/text%3E%3C/svg%3E">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>DreamPlay Founder Sprint</title>
+<style>
+:root{--bg:#050505;--panel:#101010;--panel2:#17130b;--gold:#e6aa28;--gold2:#ffd36b;--cream:#fff8e8;--muted:#c8bea7;--line:rgba(230,170,40,.35);--green:#6ee7a6}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at top,#211807 0,#050505 32%,#000 100%);color:var(--cream);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;line-height:1.5}a{color:inherit;text-decoration:none}img{max-width:100%;display:block}.nav{position:sticky;top:0;z-index:40;background:rgba(0,0,0,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.navin{max-width:1180px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:12px 18px}.brand{font-weight:900;letter-spacing:.08em;color:var(--gold2)}.links{display:flex;gap:20px;font-size:14px;color:var(--muted)}.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:14px 22px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#15100a;font-weight:900;cursor:pointer;box-shadow:0 10px 30px rgba(230,170,40,.22)}.btn.secondary{background:transparent;color:var(--gold2);border:1px solid var(--line);box-shadow:none}.hero{background:#000;border-bottom:1px solid var(--line)}.hero-art{width:100%;background:#000}.hero-art img{width:100%;height:auto;display:block}.hero-panel{max-width:1180px;margin:-34px auto 0;position:relative;z-index:2;padding:0 18px 28px}.hero-card{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:center;background:linear-gradient(180deg,rgba(0,0,0,.86),rgba(12,10,7,.94));border:1px solid var(--line);border-radius:28px;padding:22px;box-shadow:0 24px 80px rgba(0,0,0,.58)}.hero-card .lead{font-size:18px;max-width:760px}.hero-card h1{font-size:clamp(28px,4vw,52px);line-height:1;margin:8px 0 10px;text-transform:uppercase;letter-spacing:-.03em}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}.hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.hero-stats .stat{margin:0}.eyebrow{color:var(--gold2);text-transform:uppercase;letter-spacing:.18em;font-weight:900;font-size:13px}.h1{font-size:clamp(44px,7vw,92px);line-height:.95;margin:14px 0;text-transform:uppercase;letter-spacing:-.04em}.lead{font-size:clamp(19px,2.5vw,30px);max-width:900px;color:#fff}.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px;max-width:860px}.stat{background:rgba(0,0,0,.62);border:1px solid var(--line);border-radius:18px;padding:16px}.num{font-size:28px;color:var(--gold2);font-weight:950}.section{max-width:1180px;margin:auto;padding:84px 18px}.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}.card{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025));border:1px solid var(--line);border-radius:28px;padding:28px;box-shadow:0 24px 80px rgba(0,0,0,.32)}h2{font-size:clamp(32px,5vw,62px);line-height:1;margin:10px 0 16px;text-transform:uppercase;letter-spacing:-.03em}h3{font-size:25px;margin:6px 0;color:var(--gold2)}p{color:var(--muted);font-size:17px}.image{border-radius:30px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 90px rgba(0,0,0,.55)}.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.chip{border:1px solid var(--line);border-radius:999px;padding:8px 12px;color:var(--gold2);background:rgba(230,170,40,.08);font-weight:800}.roles,.pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.pricing{grid-template-columns:repeat(4,1fr)}.role,.price{position:relative;overflow:hidden;background:#0d0b07;border:1px solid var(--line);border-radius:26px;padding:24px;min-height:360px}.role .icon,.price .icon{font-size:42px}.badge{position:absolute;top:14px;right:14px;background:var(--gold);color:#090909;font-size:11px;font-weight:950;padding:6px 9px;border-radius:999px}.role ul,.price ul{padding-left:18px;color:var(--muted)}.fullbleed{max-width:none;padding:90px 18px;background:linear-gradient(180deg,#050505,#120d04,#050505)}.center{max-width:980px;margin:auto;text-align:center}.progress{height:16px;background:#211d12;border-radius:999px;overflow:hidden;border:1px solid var(--line);margin:18px 0}.bar{height:100%;width:0%;background:linear-gradient(90deg,var(--gold),var(--gold2));box-shadow:0 0 22px var(--gold)}.milestones{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.mile{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:13px;color:var(--muted)}.checkout{display:grid;grid-template-columns:1fr 1fr;gap:24px}.sku{border:1px solid var(--line);border-radius:22px;padding:18px;margin:12px 0;cursor:pointer;background:rgba(255,255,255,.04)}.sku.active{outline:2px solid var(--gold);background:rgba(230,170,40,.13)}.qtys{display:flex;gap:8px;flex-wrap:wrap}.qty{border:1px solid var(--line);background:#070707;color:var(--cream);border-radius:12px;padding:10px 14px;cursor:pointer}.qty.active{background:var(--gold);color:#000;font-weight:900}.summary{background:#0c0c0c;border:1px solid var(--line);border-radius:26px;padding:24px;position:sticky;top:88px}.row{display:flex;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.09);padding:11px 0;color:var(--muted)}.row b{color:var(--cream)}.receipt{font-family:ui-monospace,monospace;background:#050505;border:1px dashed var(--line);border-radius:18px;padding:14px;color:#cfc7b0;min-height:86px}.footer{background:#000;border-top:1px solid var(--line);padding:60px 18px;text-align:center}.mobilebar{display:none;position:fixed;bottom:0;left:0;right:0;z-index:50;background:rgba(0,0,0,.9);border-top:1px solid var(--line);padding:10px 14px}.kicker{font-size:22px;color:#fff;font-weight:800}.splitimg{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.splitimg img{height:100%;object-fit:cover}.notice{color:var(--gold2);font-weight:900}.small{font-size:13px}.phase{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.video-wrap{position:relative;width:100%;aspect-ratio:16/9;border-radius:26px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 80px rgba(0,0,0,.45);background:#050505}.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.video-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:26px}.video-card{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.025));border:1px solid var(--line);border-radius:28px;padding:18px}.video-card h3{font-size:20px}.video-kicker{display:inline-flex;align-items:center;gap:8px;color:var(--gold2);font-weight:950;text-transform:uppercase;letter-spacing:.12em;font-size:12px;margin-bottom:8px}@media(max-width:900px){.video-grid{grid-template-columns:1fr}}
+
+.auth-strip{max-width:1180px;margin:0 auto;padding:28px 18px 0}.auth-card{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start;background:linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.025));border:1px solid var(--line);border-radius:28px;padding:24px;box-shadow:0 24px 80px rgba(0,0,0,.35)}.auth-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.field{width:100%;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:#050505;color:var(--cream);margin-top:8px}.identity-box{background:rgba(230,170,40,.07);border:1px solid var(--line);border-radius:20px;padding:16px}.status-line{font-family:ui-monospace,monospace;color:#d9cfb8;font-size:13px;white-space:pre-wrap}.tiny-note{font-size:12px;color:var(--muted);margin-top:8px}
+@media(max-width:900px){.auth-card{grid-template-columns:1fr}}
+@media(max-width:900px){.links{display:none}.hero-panel{margin:0;padding-top:14px}.hero-card{grid-template-columns:1fr}.hero-stats{grid-template-columns:1fr}.grid,.checkout{grid-template-columns:1fr}.roles,.pricing,.stats,.phase{grid-template-columns:1fr}.milestones{grid-template-columns:1fr}.mobilebar{display:block}body{padding-bottom:72px}.summary{position:static}.splitimg{grid-template-columns:1fr}.h1{font-size:42px}}
+</style>
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header class="nav"><div class="navin"><a class="brand" href="#top">DREAMPLAY</a><nav class="links"><a href="#mission">Mission</a><a href="#roles">Roles</a><a href="#videos">Videos</a><a href="#centers">Community Centers</a><a href="#builders">Builders</a><a href="#activate">Activate</a></nav><a class="btn" href="#activate">Join the Founder Sprint</a></div></header>
+<main id="top">
+<section class="hero">
+  <div class="hero-art"><img src="assets/founder-sprint-hero.jpg" alt="DreamPlay Founder Sprint hero showing first 3,125 founding community centers and video story panels"></div>
+  <div class="hero-panel">
+    <div class="hero-card">
+      <div>
+        <div class="eyebrow">DreamPlay Founder Sprint</div>
+        <h1>Help Build the First 3,125 Founding Community Centers</h1>
+        <p class="lead">Sponsor a Worker. Open a House of Blessing. Help build a new Participation Economy where people play, learn, connect, and receive opportunities.</p>
+        <div class="hero-actions"><a class="btn" href="#activate">Join the Founder Sprint</a><a class="btn secondary" href="#roles">Choose Your Role</a><a class="btn secondary" href="#videos">Watch Videos</a></div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="num" id="heroCount">0</div><div>Activated / 3,125</div></div>
+        <div class="stat"><div class="num">Live</div><div>Smart contract checkout wired for Polygon USDC</div></div>
+        <div class="stat"><div class="num">3 Roles</div><div>Participants play. Owners host. Builders support.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="auth-strip" id="account">
+  <div class="auth-card">
+    <div>
+      <div class="eyebrow">Start Here</div>
+      <h3>Connect With Email or Wallet</h3>
+      <p>New to crypto? Sign in with email and DreamPlay creates a secure wallet for you. Already have a wallet? Connect it directly.</p>
+      <input class="field" id="emailInput" type="email" placeholder="Enter your email to continue" autocomplete="email" />
+      <div class="auth-actions">
+        <button class="btn" id="emailLogin" type="button" onclick="window.dreamplayEmailClick && window.dreamplayEmailClick(event)">Continue With Email</button>
+        <button class="btn secondary" id="walletLogin">Connect Wallet</button>
+      </div>
+      <p class="tiny-note">Your invite is remembered when you first join. After that, your team connection stays locked unless an admin updates it.</p><p class="tiny-note" id="loginDebug">Email login ready.</p>
+    </div>
+    <div class="identity-box">
+      <div class="eyebrow">My DreamPlay Account</div>
+      <div class="status-line" id="accountStatus">Not connected yet.
+If you came through a sponsor link, your invite will appear here.</div>
+      <div class="chips">
+        <span class="chip">Email friendly</span>
+        <span class="chip">Wallet ready</span>
+        <span class="chip">Credits enabled</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section grid" id="videos"><div><div class="eyebrow">Founder Sprint Video</div><h2>See the Movement</h2><p class="kicker">A bright, simple video introduction to DreamPlay Founder Sprint.</p><p>Watch the first video, then choose your role: Participants play. Community Center Owners host. Founding Builders supply and support Communities.</p><div class="ctas"><a class="btn" href="#activate">Join the Founder Sprint</a><a class="btn secondary" href="#video-library">View All Videos</a></div></div><div class="video-wrap"><iframe src="https://www.youtube.com/embed/mIh8xquFB4I?rel=0&modestbranding=1" title="DreamPlay Founder Sprint Main Hero Video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div></section>
+<section id="mission" class="section grid"><div><div class="eyebrow">The Mission</div><h2>A New Doorway for Local Opportunity</h2><p class="kicker">DreamPlay helps communities create places where people can participate, not just watch life happen.</p><p>In every community, people need a place to belong. A place to play. A place to learn. A place to connect. A place to receive new opportunities.</p><p>DreamPlay exists to help open those places: local gathering spaces where games, learning, activities, support, and connection help communities come alive.</p><div class="chips"><span class="chip">Play</span><span class="chip">Learn</span><span class="chip">Connect</span><span class="chip">Grow</span></div><div class="card" style="margin-top:22px"><b class="notice">Our Founder Sprint Mission</b><p>Activate the first <b>3,125 Houses of Blessing</b> and prepare the path toward <b>19,531 Community Centers</b>.</p></div></div><div class="image"><img src="assets/place-belong.jpeg" alt="A bright House of Blessings community center where families are welcomed"></div></section>
+<section id="roles" class="section"><div class="center"><div class="eyebrow">Choose Your Role</div><h2>Choose Your Role in the Founder Sprint</h2><p class="lead">DreamPlay works because every person has a simple role. Some people play. Some people host. Some people build.</p></div><div class="image" style="margin:28px 0"><img src="assets/three-roles.jpeg" alt="Participant, Community Center Owner, and Founding Builder role panels"></div><div class="roles"><article class="role"><div class="icon">▶</div><div class="eyebrow">Role 1</div><h3>Participant</h3><p>Play. Learn. Connect. Receive opportunities.</p><ul><li>Plays games</li><li>Joins activities</li><li>Learns with others</li><li>Connects with people</li></ul><a class="btn secondary" href="#activate">Join as a Participant</a></article><article class="role"><div class="icon">🏠</div><div class="eyebrow">Role 2</div><h3>Community Center Owner</h3><p>Host the place where the Community gathers.</p><ul><li>Operates one Community Center</li><li>Hosts games and activities</li><li>Welcomes Participants</li><li>Supports Scholars</li></ul><a class="btn secondary" href="#activate">Open a Community Center</a></article><article class="role"><span class="badge">Highest Impact Role</span><div class="icon">🌉</div><div class="eyebrow">Role 3</div><h3>Founding Builder</h3><p>Supply and support up to 5 Community Centers.</p><ul><li>Supports up to 5 Centers</li><li>Helps bring sponsors</li><li>Helps activate credits</li><li>Helps Communities succeed</li></ul><a class="btn" href="#activate">Become a Founding Builder</a></article></div><div class="card" style="margin-top:28px"><div class="video-kicker">Video 5</div><h3>Choose Your Role</h3><p>Participant. Community Center Owner. Founding Builder. Pick the path that fits today.</p><div class="video-wrap"><iframe src="https://www.youtube.com/embed/oxm7m5EOMaA?rel=0&modestbranding=1" title="Choose Your Role Video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div></div></section>
+<section id="centers" class="section grid"><div class="image"><img src="assets/house-blessing.jpeg" alt="Inside a bright House of Blessings community center"></div><div><div class="eyebrow">The Community Center</div><h2>A House of Blessing for the Community</h2><p class="kicker">A local place where people gather, play, learn, connect, and grow together.</p><p>Imagine a place in your community where people are welcomed by name. A place where games bring people together, Scholars can be supported, and local leaders can organize opportunity.</p><p>It is not just a room. It is not just an event. It is a local center of participation.</p><div class="card"><b class="notice">One House of Blessing can host:</b><p>Participants, games, learning moments, Scholar support, community activities, and local opportunity.</p></div><div class="ctas"><a class="btn" href="#activate">Help Open a Community Center</a></div></div></section>
+<section class="section grid"><div><div class="eyebrow">Community Center Story Video</div><h2>A House of Blessing in Motion</h2><p>See how the Community Center becomes a warm local place where people gather, play, learn, connect, and grow.</p></div><div class="video-wrap"><iframe src="https://www.youtube.com/embed/Sa37VZ48nj0?rel=0&modestbranding=1" title="Community Center Story Video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div></section>
+<section id="builders" class="section grid"><div><div class="eyebrow">Why Builders Matter</div><h2>Every Community Center Needs a Builder Behind It</h2><p class="kicker">Founding Builders help Community Centers start strong and keep moving.</p><p>A Community Center needs support, activities, participants, sponsors, credits, and people who care enough to help build.</p><p>A Founding Builder can help supply and support up to <b>5 Community Centers</b>.</p><div class="phase"><div class="stat"><div class="num">1</div><div>Builder</div></div><div class="stat"><div class="num">5</div><div>Centers supported</div></div><div class="stat"><div class="num">Many</div><div>Participants</div></div><div class="stat"><div class="num">More</div><div>Local impact</div></div></div><div class="ctas"><a class="btn" href="#activate">Become a Founding Builder</a></div></div><div class="image"><img src="assets/builder-centers.jpeg" alt="Founding Builder supporting several active community centers"></div></section>
+<section class="section grid"><div><div class="video-wrap"><iframe src="https://www.youtube.com/embed/tvFtoDc6Vjs?rel=0&modestbranding=1" title="Founding Builder Video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div></div><div><div class="eyebrow">Founding Builder Video</div><h2>Support Up To 5 Community Centers</h2><p>Founding Builders help Community Centers start strong with sponsors, participants, activities, credits, and support.</p><div class="ctas"><a class="btn" href="#activate">Become a Founding Builder</a></div></div></section>
+<section class="fullbleed" id="sprint"><div class="center"><div class="eyebrow">The Founder Sprint</div><h2>The Founder Sprint Has Begun</h2><p class="lead">DreamPlay is activating the first 3,125 Founding Community Centers. The first wave will help shape what comes next.</p><div class="image"><img src="assets/first-wave.jpeg" alt="Multiple Community Centers lighting up during the first Founder Sprint wave"></div><div class="card" style="margin-top:24px"><h3>Founder Sprint Progress</h3><div class="progress"><div class="bar" id="bar"></div></div><div class="row"><span>Current Activation Progress</span><b><span id="activeCount">0</span> / 3,125</b></div><div class="row"><span>Remaining Founder Opportunities</span><b><span id="remainingCount">3,125</span></b></div><p class="notice">Founder pricing increases at the next activation milestone. Builder pricing also increases as the Founder Sprint advances.</p><div class="milestones"><div class="mile">Phase 1<br><b>625 Centers</b></div><div class="mile">Phase 2<br><b>1,250 Centers</b></div><div class="mile">Phase 3<br><b>1,875 Centers</b></div><div class="mile">Phase 4<br><b>2,500 Centers</b></div><div class="mile">Phase 5<br><b>3,125 Centers</b></div></div></div><div class="card" style="margin-top:24px"><div class="video-kicker">Video 2</div><h3>The Founder Sprint Has Begun</h3><p>The first wave is activating the first 3,125 Founding Community Centers.</p><div class="video-wrap"><iframe src="https://www.youtube.com/embed/om9bjL0MNwE?rel=0&modestbranding=1" title="Founder Sprint Video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div></div></div></section>
+<section class="section grid"><div><div class="eyebrow">DreamPlay Credits</div><h2>DreamPlay Credits Help Activate Participation</h2><p>Credits support activity. Activity creates participation. Participation grows Communities.</p><p>Credits are not the mission. Participation is the mission. Credits help participation happen.</p><div class="chips"><span class="chip">Credits</span><span class="chip">Activities</span><span class="chip">Participation</span><span class="chip">Community Growth</span></div><div class="card" style="margin-top:24px"><div class="video-kicker">Video 6</div><h3>DreamPlay Credits Explainer</h3><p>Credits support activity. Activity creates participation. Participation grows Communities.</p><div class="video-wrap"><iframe src="https://www.youtube.com/embed/l_S3zMpUC0M?rel=0&modestbranding=1" title="DreamPlay Credits Video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div></div></div><div class="image"><img src="assets/credits-activate.jpeg" alt="DreamPlay Credits activate participation at a Community Center"></div></section>
+<section id="activate" class="section"><div class="center"><div class="eyebrow">Activate Your Role</div><h2>Choose How You Want to Activate</h2><p class="lead">Start with the role that fits you. Every activation helps move the Founder Sprint forward.</p><p>Live checkout reads current tier prices, next prices, and units remaining directly from the Founder Sprint contract. Email wallet users can activate with DreamPlay Credits gifted or transferred by a sponsor.</p></div><div class="pricing" style="margin:28px 0"><article class="price"><div class="icon">▶</div><h3>Participant</h3><p>For people who want to play, learn, connect, and join activities.</p><ul><li>Play games</li><li>Join activities</li><li>Learn with others</li></ul></article><article class="price"><div class="icon">🏠</div><h3>Community Center Owner</h3><p>For leaders ready to host a local DreamPlay Community Center.</p><ul><li>Operate one Center</li><li>Host games</li><li>Support Scholars</li></ul></article><article class="price"><span class="badge">Highest Impact Role</span><div class="icon">🌉</div><h3>Founding Builder</h3><p>For people ready to help supply and support up to 5 Centers.</p><ul><li>Support up to 5</li><li>Bring sponsors</li><li>Help Communities succeed</li></ul></article><article class="price"><div class="icon">💡</div><h3>DreamPlay Credits</h3><p>For email wallet users and sponsors who want a simple activation path.</p><ul><li>Gift or receive credits</li><li>Activate products without USDC</li><li>No double commission on credit spend</li></ul></article></div>
+<div class="checkout"><div class="card"><div class="eyebrow">Activation Options</div><h3>Choose Your Activation</h3><div class="sku active" data-sku="House + LOT" data-id="1"><h3>🏠 Activate a House + LOT</h3><p><b><span id="houseCurrentInline">Loading...</span> per House</b><br>House Activation, LOT Ownership, House Registry, Blessino participation path, and future NFT upgrade eligibility included.</p><div class="chips"><span class="chip">Future NFT Upgrade</span><span class="chip">House Owner</span><span class="chip">LOT Registry</span></div></div><div class="sku" data-sku="Builder License" data-id="2"><h3>🌍 Community Builder License</h3><p><b><span id="builderCurrentInline">Loading...</span> per License</b><br>For hosts, organizers, nation captains, guild builders, community leaders, and local activation teams.</p><div class="chips"><span class="chip">Future NFT Upgrade</span><span class="chip">Builder Status</span><span class="chip">Leadership Path</span></div></div><div class="card" style="margin-top:14px;background:rgba(230,170,40,.06)"><h3>💎 DreamPlay Credits</h3><p>Credits are an activation path. A sponsor can gift or transfer credits to a new email wallet, then the user can activate a House + LOT or Builder License here.</p><div class="chips"><span class="chip">1 Credit = 100 units</span><span class="chip">$16.80 = 1,680 units</span><span class="chip">No double commission</span></div></div><h3>Quantity</h3><div class="qtys" id="qtys"></div><p class="small">Later, House + LOT and Builder License entitlements can be migrated or upgraded into transferable NFTs. The contract records live entitlements now.</p></div><aside class="summary"><div class="eyebrow">Selected Order</div><h3>Live Checkout Preview</h3><div class="row"><span>Selected Path</span><b id="sSku">House + LOT</b></div><div class="row"><span>Current Unit Price</span><b id="sPrice">Loading...</b></div><div class="row"><span>Next Price</span><b id="sNextPrice">Loading...</b></div><div class="row"><span>Positions Left at Current Price</span><b id="sRemainingTier">Loading...</b></div><div class="row"><span>Quantity</span><b id="sQty">1</b></div><div class="row"><span>Total</span><b id="sTotal">Loading...</b></div><div class="row"><span>Credits Needed</span><b id="sCredits">Loading...</b></div><div class="row"><span>My DreamPlay Credits</span><b id="myCredits">Connect</b></div><button class="btn secondary" id="refreshCredits" style="margin:8px 0 14px">Refresh Credits</button><h3>Buy With USDC</h3><p class="small">USDC purchases pay the 7-level Builder Rewards sponsor schedule, fund operations, and execute native DPLIQXJL buy/burn atomically.</p><div class="chips"><span class="chip">L1 25%</span><span class="chip">L2 10%</span><span class="chip">L3 7%</span><span class="chip">L4 4%</span><span class="chip">L5 2%</span><span class="chip">L6 1%</span><span class="chip">L7 1%</span><span class="chip">Native Burn 25%</span></div><button class="btn secondary" id="connect">Connect Wallet</button> <button class="btn secondary" id="approve">1) Approve USDC</button> <button class="btn" id="buy">2) Buy With USDC</button><label class="small" style="display:block;margin-top:12px;color:var(--muted)">Minimum DPLIQXJL out for buy/burn slippage protection</label><input id="minOut" value="1" style="width:100%;padding:12px;border-radius:14px;border:1px solid var(--line);background:#050505;color:var(--cream);margin-top:6px" /><p class="small">Live contract: <b id="contractAddress">V5 relayer contract after deploy</b></p><h3>Activate With DreamPlay Credits</h3><p class="small">Credit activation spends your DreamPlay Credits and activates the product. Email users sign a simple confirmation; DreamPlay relays the transaction so beginners do not need gas.</p><div class="row"><span>Need</span><b id="needCredits">Loading...</b></div><button class="btn secondary" id="creditBuy">Activate With Credits</button><h3>Gift / Transfer Credits</h3><p class="small">Sponsors can transfer credits from their own balance to a new email wallet.</p><input id="giftTo" placeholder="Recipient wallet address" style="width:100%;padding:12px;border-radius:14px;border:1px solid var(--line);background:#050505;color:var(--cream);margin-top:6px" /><input id="giftCredits" placeholder="Credits to send, example 16.8" style="width:100%;padding:12px;border-radius:14px;border:1px solid var(--line);background:#050505;color:var(--cream);margin-top:8px" /><button class="btn secondary" id="giftBtn" style="margin-top:10px">Transfer Credits</button><h3>Purchase Receipt</h3><div class="receipt" id="receipt">No transaction confirmed yet.<br>Connect wallet to load live prices, credit balance, and entitlement totals.</div><h3>My Account Panel</h3><div class="row"><span>Total Houses</span><b id="houses">Connect</b></div><div class="row"><span>Builder Licenses</span><b id="builders">Connect</b></div><div class="row"><span>DreamPlay Credits</span><b id="creditsPanel">Connect</b></div><div class="row"><span>Future NFT Status</span><b>Entitlements recorded for future upgrade</b></div></aside></div></section>
+<section class="section" id="video-library"><div class="center"><div class="eyebrow">Video Library</div><h2>Founder Sprint Video Series</h2><p class="lead">Seven videos now embedded into the funnel for education, belief, role clarity, and activation.</p></div><div class="video-grid">
+<article class="video-card"><div class="video-kicker">Video 1</div><h3>Main Hero Video</h3><div class="video-wrap"><iframe src="https://www.youtube.com/embed/mIh8xquFB4I?rel=0&modestbranding=1" title="Main Hero Video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div></article>
+<article class="video-card"><div class="video-kicker">Video 2</div><h3>Founder Sprint Video</h3><div class="video-wrap"><iframe src="https://www.youtube.com/embed/om9bjL0MNwE?rel=0&modestbranding=1" title="Founder Sprint Video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div></article>
+<article class="video-card"><div class="video-kicker">Video 3</div><h3>Founding Builder Video</h3><div class="video-wrap"><iframe src="https://www.youtube.com/embed/tvFtoDc6Vjs?rel=0&modestbranding=1" title="Founding Builder Video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div></article>
+<article class="video-card"><div class="video-kicker">Video 4</div><h3>Community Center Story</h3><div class="video-wrap"><iframe src="https://www.youtube.com/embed/Sa37VZ48nj0?rel=0&modestbranding=1" title="Community Center Story Video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div></article>
+<article class="video-card"><div class="video-kicker">Video 5</div><h3>Choose Your Role</h3><div class="video-wrap"><iframe src="https://www.youtube.com/embed/oxm7m5EOMaA?rel=0&modestbranding=1" title="Choose Your Role Video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div></article>
+<article class="video-card"><div class="video-kicker">Video 6</div><h3>DreamPlay Credits</h3><div class="video-wrap"><iframe src="https://www.youtube.com/embed/l_S3zMpUC0M?rel=0&modestbranding=1" title="DreamPlay Credits Video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div></article>
+<article class="video-card"><div class="video-kicker">Video 7</div><h3>Begin the Movement</h3><div class="video-wrap"><iframe src="https://www.youtube.com/embed/ShP4UNNv79E?rel=0&modestbranding=1" title="Begin the Movement Video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div></article>
+</div></section>
+<section class="section grid"><div class="image"><img src="assets/begin-today.jpeg" alt="The first 3,125 Community Centers begin today"></div><div><div class="eyebrow">Begin Now</div><h2>Choose Your Role. Begin the Movement.</h2><p class="lead">Help activate the first 3,125 Founding Community Centers.</p><p>DreamPlay begins with people who are ready to participate. Some will play. Some will host. Some will build. Some will activate Credits.</p><p><b>Sponsor a Worker.</b><br><b>Open a House of Blessing.</b><br><b>Help Build the Participation Economy.</b></p><div class="ctas"><a class="btn" href="#activate">Become a Founding Builder</a><a class="btn secondary" href="#activate">Open a Community Center</a><a class="btn secondary" href="#activate">Join as a Participant</a></div></div></section>
+</main><footer class="footer"><div class="center"><h2>Ready to Help Build the First Wave?</h2><p>The first 3,125 Founding Community Centers begin with people who choose to participate, host, build, and activate.</p><a class="btn" href="#activate">Join the Founder Sprint</a><p class="small">DreamPlay • House of Blessings • Founder Sprint Premium HTML Prototype</p></div></footer><div class="mobilebar"><a class="btn" href="#activate" style="width:100%">Join the Founder Sprint</a></div>
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/magic-sdk/dist/magic.js"></script>
+<script>
+(() => {
+  'use strict';
+  const MAGIC_KEY = 'pk_live_50048856A53C3688';
+  const MAGIC_RPC = 'https://polygon-bor-rpc.publicnode.com';
+  const READ_RPCS = [
+    'https://polygon-bor-rpc.publicnode.com',
+    'https://polygon.drpc.org',
+    'https://rpc.ankr.com/polygon'
+  ];
+  const CHAIN_ID = 137;
+  const CHAIN_ID_HEX = '0x89';
+  const MARKET = '0xAabBB1932435f97f4A2b3F80fBE6Db4268323c43';
+  const CREDITS = '0x6bbF8D50c60e77874323A49cA297019b3F6879e0';
+  const USDC = '0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359';
+
+  const $ = (id) => document.getElementById(id);
+  const fmt2 = (n) => (Number(n || 0)).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const fmt0 = (n) => (Number(n || 0)).toLocaleString();
+  const short = (a) => a ? `${a.slice(0,6)}...${a.slice(-4)}` : '';
+  const usdcToNum = (v) => Number(v || 0n) / 1e6;
+  const creditsToNum = (v) => Number(v || 0n) / 100;
+  const setText = (id, v) => { const el = $(id); if (el) el.textContent = String(v); };
+  const setReceipt = (msg) => setText('receipt', msg);
+
+  const marketAbi = [
+    'function totalHousesSold() view returns (uint256)',
+    'function totalBuildersSold() view returns (uint256)',
+    'function currentHousePrice() view returns (uint256)',
+    'function nextHousePrice() view returns (uint256)',
+    'function housePositionsRemaining() view returns (uint256)',
+    'function housesRemainingTotal() view returns (uint256)',
+    'function currentBuilderPrice() view returns (uint256)',
+    'function nextBuilderPrice() view returns (uint256)',
+    'function builderPositionsRemaining() view returns (uint256)',
+    'function houseEntitlements(address) view returns (uint256)',
+    'function builderEntitlements(address) view returns (uint256)',
+    'function quoteUSDC(uint256 sku,uint256 quantity) view returns (uint256)',
+    'function quoteCredits(uint256 sku,uint256 quantity) view returns (uint256)',
+    'function buyWithUSDC(uint256 sku,uint256 quantity,uint256 minDpliqxjlOut,uint256 deadline)',
+    'function activateWithCredits(uint256 sku,uint256 quantity)'
+  ];
+  const creditsAbi = [
+    'function balanceOf(address user) view returns (uint256)',
+    'function transferCredits(address to,uint256 creditUnits)'
+  ];
+  const erc20Abi = [
+    'function approve(address spender,uint256 amount) returns (bool)',
+    'function allowance(address owner,address spender) view returns (uint256)'
+  ];
+
+  const state = {
+    magic: null,
+    email: localStorage.getItem('dp_email') || '',
+    account: localStorage.getItem('dp_wallet') || '',
+    walletType: localStorage.getItem('dp_wallet_type') || '',
+    selectedSku: Number(localStorage.getItem('dp_sku') || 1),
+    quantity: Number(localStorage.getItem('dp_qty') || 1),
+    creditsUnits: 0n,
+    readProvider: null,
+    readMarket: null,
+    readCredits: null
+  };
+
+  function ensureMagic(){
+    if (state.magic) return state.magic;
+    if (!window.Magic) throw new Error('Magic SDK did not load. Refresh or disable browser blockers.');
+    state.magic = new window.Magic(MAGIC_KEY, { network: { rpcUrl: MAGIC_RPC, chainId: CHAIN_ID } });
+    return state.magic;
+  }
+
+  function publicAddressFromInfo(info){
+    if (info?.publicAddress) return info.publicAddress;
+    const issuer = info?.issuer || '';
+    const m = issuer.match(/0x[a-fA-F0-9]{40}/);
+    return m ? m[0] : '';
+  }
+
+  async function withTimeout(p, ms, label){
+    let t;
+    const timeout = new Promise((_, rej) => { t = setTimeout(() => rej(new Error(label || 'Timed out')), ms); });
+    try { return await Promise.race([p, timeout]); }
+    finally { clearTimeout(t); }
+  }
+
+  async function makeReadProvider(){
+    if (state.readProvider) return state.readProvider;
+    let lastErr;
+    for (const url of READ_RPCS){
+      try {
+        const provider = new ethers.JsonRpcProvider(url, CHAIN_ID, { staticNetwork: true });
+        await withTimeout(provider.getBlockNumber(), 5000, 'RPC timeout');
+        state.readProvider = provider;
+        state.readMarket = new ethers.Contract(MARKET, marketAbi, provider);
+        state.readCredits = new ethers.Contract(CREDITS, creditsAbi, provider);
+        console.log('DreamPlay read RPC ready', url);
+        return provider;
+      } catch (e) {
+        lastErr = e;
+        console.warn('DreamPlay read RPC failed', url, e?.message || e);
+      }
+    }
+    throw lastErr || new Error('No Polygon read RPC available.');
+  }
+
+  function selectedName(){ return state.selectedSku === 2 ? 'Community Builder License' : 'House + LOT'; }
+  function currentStaticPrice(){ return state.selectedSku === 2 ? 50 : 16.80; }
+  function nextStaticPrice(){ return state.selectedSku === 2 ? 75 : 24; }
+
+  function applyAccountUI(){
+    const email = state.email || 'Not signed in yet';
+    const wallet = state.account ? `${state.walletType || 'Wallet'} connected: ${short(state.account)}` : 'Wallet: not connected';
+    const creditsLine = state.account ? `DreamPlay Credits: ${fmt2(creditsToNum(state.creditsUnits))}` : 'DreamPlay Credits: Connect';
+    const invite = localStorage.getItem('pending_ref') || 'None';
+    setText('accountStatus', `${state.email ? 'Signed in: ' + email : email}\n${wallet}\n${creditsLine}\nInvite Code: ${invite}\nCredits enabled`);
+    setText('myCredits', state.account ? fmt2(creditsToNum(state.creditsUnits)) : 'Connect');
+    setText('creditsPanel', state.account ? fmt2(creditsToNum(state.creditsUnits)) : 'Connect');
+  }
+
+  function updateSelectionUI(){
+    localStorage.setItem('dp_sku', String(state.selectedSku));
+    localStorage.setItem('dp_qty', String(state.quantity));
+    setText('sSku', selectedName());
+    setText('sQty', state.quantity);
+    const unit = currentStaticPrice();
+    const next = nextStaticPrice();
+    setText('sPrice', `$${fmt2(unit)}`);
+    setText('sNextPrice', `$${fmt2(next)}`);
+    setText('houseCurrentInline', '$16.80');
+    setText('builderCurrentInline', '$50.00');
+    setText('sTotal', `$${fmt2(unit * state.quantity)}`);
+    setText('sCredits', fmt2(unit * state.quantity));
+    setText('needCredits', fmt2(Math.max(0, unit * state.quantity - creditsToNum(state.creditsUnits))));
+  }
+
+  async function refreshLiveData(){
+    updateSelectionUI();
+    try {
+      await makeReadProvider();
+      const m = state.readMarket;
+      const [housesSold, buildersSold, hp, hnext, hrem, htotal, bp, bnext, brem] = await Promise.all([
+        m.totalHousesSold(), m.totalBuildersSold(), m.currentHousePrice(), m.nextHousePrice(),
+        m.housePositionsRemaining(), m.housesRemainingTotal(), m.currentBuilderPrice(),
+        m.nextBuilderPrice(), m.builderPositionsRemaining()
+      ]);
+      setText('heroCount', fmt0(housesSold));
+      setText('activeCount', `${fmt0(housesSold)} / 3,125`);
+      setText('remainingCount', fmt0(htotal));
+      const bar = $('bar'); if (bar) bar.style.width = `${Math.max(1, Math.min(100, Number(housesSold) / 3125 * 100))}%`;
+      setText('houseCurrentInline', `$${fmt2(usdcToNum(hp))}`);
+      setText('builderCurrentInline', `$${fmt2(usdcToNum(bp))}`);
+      if (state.selectedSku === 1){
+        setText('sPrice', `$${fmt2(usdcToNum(hp))}`);
+        setText('sNextPrice', hnext > 0n ? `$${fmt2(usdcToNum(hnext))}` : 'Final Tier');
+        setText('sRemainingTier', fmt0(hrem));
+      } else {
+        setText('sPrice', `$${fmt2(usdcToNum(bp))}`);
+        setText('sNextPrice', bnext > 0n ? `$${fmt2(usdcToNum(bnext))}` : 'Final Tier');
+        setText('sRemainingTier', brem > 0n ? fmt0(brem) : 'Final Tier');
+      }
+      const total = await m.quoteUSDC(state.selectedSku, state.quantity);
+      const needed = await m.quoteCredits(state.selectedSku, state.quantity);
+      setText('sTotal', `$${fmt2(usdcToNum(total))}`);
+      setText('sCredits', fmt2(creditsToNum(needed)));
+      setText('needCredits', fmt2(Math.max(0, creditsToNum(needed) - creditsToNum(state.creditsUnits))));
+    } catch(e) {
+      console.warn('DreamPlay live reads failed; keeping cached/static values', e?.message || e);
+    }
+  }
+
+  async function refreshCreditsAndEntitlements(){
+    if (!state.account){ applyAccountUI(); return; }
+    try {
+      await makeReadProvider();
+      const [cu, h, b] = await Promise.all([
+        state.readCredits.balanceOf(state.account),
+        state.readMarket.houseEntitlements(state.account),
+        state.readMarket.builderEntitlements(state.account)
+      ]);
+      state.creditsUnits = cu;
+      setText('houses', fmt0(h));
+      setText('builders', fmt0(b));
+      applyAccountUI();
+      updateSelectionUI();
+    } catch(e) {
+      console.warn('DreamPlay account refresh failed', e?.message || e);
+      applyAccountUI();
+    }
+  }
+
+  async function connectEmail(){
+    const input = $('emailInput');
+    const email = (input?.value || state.email || '').trim().toLowerCase();
+    if (!email || !email.includes('@')) throw new Error('Enter a valid email address.');
+    const magic = ensureMagic();
+    setText('loginDebug', 'Opening secure email sign-in...');
+    console.log('DreamPlay Magic email login starting', email);
+    await magic.auth.loginWithEmailOTP({ email });
+    const info = await magic.user.getInfo();
+    console.log('DreamPlay Magic user info', info);
+    const wallet = publicAddressFromInfo(info);
+    if (!wallet) throw new Error('Magic login succeeded, but wallet address was not returned.');
+    state.email = email;
+    state.account = ethers.getAddress(wallet);
+    state.walletType = 'Email wallet';
+    localStorage.setItem('dp_email', state.email);
+    localStorage.setItem('dp_wallet', state.account);
+    localStorage.setItem('dp_wallet_type', state.walletType);
+    applyAccountUI();
+    setText('loginDebug', 'Email wallet connected.');
+    setReceipt(`Email sign-in complete. Email wallet: ${short(state.account)} You can now activate with credits or refresh balances.`);
+    await refreshCreditsAndEntitlements();
+  }
+
+  async function connectWallet(){
+    if (!window.ethereum) throw new Error('No browser wallet found.');
+    const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+    if (!accounts || !accounts[0]) throw new Error('No wallet account returned.');
+    state.account = ethers.getAddress(accounts[0]);
+    state.walletType = 'Wallet';
+    state.email = state.email || '';
+    localStorage.setItem('dp_wallet', state.account);
+    localStorage.setItem('dp_wallet_type', state.walletType);
+    applyAccountUI();
+    setReceipt(`Wallet connected: ${short(state.account)}`);
+    await refreshCreditsAndEntitlements();
+  }
+
+  async function getBrowserSigner(){
+    if (!window.ethereum) throw new Error('Connect a browser wallet first.');
+    const provider = new ethers.BrowserProvider(window.ethereum);
+    const network = await provider.getNetwork();
+    if (Number(network.chainId) !== CHAIN_ID) {
+      await window.ethereum.request({ method: 'wallet_switchEthereumChain', params: [{ chainId: CHAIN_ID_HEX }] });
+    }
+    return provider.getSigner();
+  }
+
+  async function getRelayerConfig(){
+    const res = await fetch('/.netlify/functions/config', { method: 'GET' });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || 'Relayer config unavailable.');
+    if (!data.marketplace || !ethers.isAddress(data.marketplace)) throw new Error('Marketplace V5 relayer address is not configured.');
+    return data;
+  }
+
+  async function signActivationRequest(account, sku, qty, deadline, nonce, marketplace){
+    const digest = ethers.solidityPackedKeccak256(
+      ['string','address','uint256','uint256','uint256','uint256','address','uint256'],
+      ['DREAMPLAY_CREDIT_ACTIVATION_V1', account, BigInt(sku), BigInt(qty), BigInt(deadline), BigInt(nonce), marketplace, BigInt(CHAIN_ID)]
+    );
+    if (state.walletType === 'Email wallet') {
+      const magic = ensureMagic();
+      return await magic.rpcProvider.request({ method: 'personal_sign', params: [digest, account] });
+    }
+    if (!window.ethereum) throw new Error('Connect wallet first.');
+    return await window.ethereum.request({ method: 'personal_sign', params: [digest, account] });
+  }
+
+  function extractErr(e){
+    return e?.shortMessage || e?.reason || e?.info?.error?.message || e?.error?.message || e?.message || String(e);
+  }
+
+  async function activateWithCredits(){
+    console.log('DreamPlay relayed credit activation clicked', { account: state.account, walletType: state.walletType });
+    if (!state.account) throw new Error('Connect with email or wallet first.');
+    const qty = Number(state.quantity || 1);
+    const sku = Number(state.selectedSku || 1);
+    setReceipt('Preparing gas-sponsored credit activation...');
+    try {
+      const cfg = await getRelayerConfig();
+      const deadline = Math.floor(Date.now() / 1000) + 600;
+      const nonce = Date.now() * 1000 + Math.floor(Math.random() * 1000);
+      setReceipt('Please sign the activation confirmation. No POL gas is needed.');
+      const signature = await signActivationRequest(state.account, sku, qty, deadline, nonce, cfg.marketplace);
+      setReceipt('Signature received. DreamPlay relayer is submitting your activation...');
+      const res = await fetch('/.netlify/functions/activate-with-credits', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ user: state.account, sku, quantity: qty, deadline, nonce: String(nonce), signature })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'Relayer activation failed.');
+      setReceipt(`Credit activation submitted by DreamPlay relayer. Tx: ${data.txHash}`);
+      setTimeout(() => { refreshLiveData(); refreshCreditsAndEntitlements(); }, 7000);
+    } catch(e) {
+      const msg = extractErr(e);
+      console.error('DreamPlay relayed credit activation failed', e);
+      setReceipt(`Credit activation failed: ${msg}`);
+    }
+  }
+
+  async function approveUSDC(){
+    if (!state.account) throw new Error('Connect wallet first.');
+    const signer = await getBrowserSigner();
+    const token = new ethers.Contract(USDC, erc20Abi, signer);
+    const amount = await state.readMarket.quoteUSDC(state.selectedSku, state.quantity);
+    const tx = await token.approve(MARKET, amount);
+    setReceipt(`USDC approval submitted. Tx: ${tx.hash}`);
+    await tx.wait();
+    setReceipt(`USDC approval confirmed. Tx: ${tx.hash}`);
+  }
+
+  async function buyUSDC(){
+    if (!state.account) throw new Error('Connect wallet first.');
+    await makeReadProvider();
+    const signer = await getBrowserSigner();
+    const m = new ethers.Contract(MARKET, marketAbi, signer);
+    const minOutRaw = String(($('minOut')?.value || '1')).trim();
+    const minOut = ethers.parseUnits(minOutRaw || '1', 18);
+    const deadline = Math.floor(Date.now()/1000) + 600;
+    const tx = await m.buyWithUSDC(state.selectedSku, state.quantity, minOut, deadline);
+    setReceipt(`USDC purchase submitted. Tx: ${tx.hash}`);
+    await tx.wait();
+    setReceipt(`USDC purchase confirmed. Tx: ${tx.hash}`);
+    await refreshLiveData(); await refreshCreditsAndEntitlements();
+  }
+
+  async function transferCredits(){
+    if (!state.account) throw new Error('Connect with email or wallet first.');
+    const to = ($('giftTo')?.value || '').trim();
+    const credits = ($('giftCredits')?.value || '').trim();
+    if (!ethers.isAddress(to)) throw new Error('Enter a valid recipient wallet address.');
+    if (!credits || Number(credits) <= 0) throw new Error('Enter credits to transfer.');
+    const units = BigInt(Math.round(Number(credits) * 100));
+    setReceipt('Preparing credit transfer...');
+    try {
+      if (state.walletType === 'Email wallet') {
+        const iface = new ethers.Interface(creditsAbi);
+        const data = iface.encodeFunctionData('transferCredits', [to, units]);
+        const txHash = await sendMagicTx(CREDITS, data);
+        setReceipt(`Credit transfer submitted. Tx: ${txHash}`);
+      } else {
+        const signer = await getBrowserSigner();
+        const c = new ethers.Contract(CREDITS, creditsAbi, signer);
+        const tx = await c.transferCredits(to, units);
+        setReceipt(`Credit transfer submitted. Tx: ${tx.hash}`);
+        await tx.wait();
+        setReceipt(`Credit transfer confirmed. Tx: ${tx.hash}`);
+      }
+      setTimeout(refreshCreditsAndEntitlements, 5000);
+    } catch(e) {
+      console.error('DreamPlay credit transfer failed', e);
+      setReceipt(`Credit transfer failed: ${extractErr(e)}`);
+    }
+  }
+
+  function wireUI(){
+    const ref = new URLSearchParams(location.search).get('ref');
+    if (ref && !localStorage.getItem('locked_ref')) localStorage.setItem('pending_ref', ref);
+    if ($('emailInput') && state.email) $('emailInput').value = state.email;
+    if ($('contractAddress')) setText('contractAddress', MARKET);
+
+    const qtyWrap = $('qtys');
+    if (qtyWrap && !qtyWrap.children.length) {
+      qtyWrap.innerHTML = [1,5,10,25,50,100].map(q => `<button class="qty ${q===state.quantity?'active':''}" data-qty="${q}">${q}</button>`).join('');
+    }
+    document.querySelectorAll('.sku').forEach(card => {
+      card.addEventListener('click', () => { state.selectedSku = Number(card.dataset.id || 1); updateSelectionUI(); refreshLiveData(); });
+    });
+    document.querySelectorAll('#qtys button').forEach(btn => {
+      btn.addEventListener('click', () => { state.quantity = Number(btn.dataset.qty || 1); document.querySelectorAll('#qtys button').forEach(b=>b.classList.toggle('active', b===btn)); updateSelectionUI(); refreshLiveData(); });
+    });
+
+    const bind = (id, fn) => { const el = $(id); if (el) el.onclick = async () => { try { await fn(); } catch(e) { console.error(`DreamPlay ${id} failed`, e); setReceipt(`${id} failed: ${extractErr(e)}`); } }; };
+    bind('emailLogin', async () => { console.log('DreamPlay email button clicked'); await connectEmail(); });
+    bind('walletLogin', connectWallet);
+    bind('connect', connectWallet);
+    bind('refreshCredits', async () => { await refreshCreditsAndEntitlements(); setReceipt('DreamPlay Credits and entitlements refreshed.'); });
+    bind('creditBuy', activateWithCredits);
+    bind('approve', approveUSDC);
+    bind('buy', buyUSDC);
+    bind('giftBtn', transferCredits);
+
+    applyAccountUI();
+    updateSelectionUI();
+  }
+
+  document.addEventListener('DOMContentLoaded', async () => {
+    wireUI();
+    await refreshLiveData();
+    await refreshCreditsAndEntitlements();
+    setInterval(refreshLiveData, 60000);
+  });
+})();
+
+</script>
+</body></html>
